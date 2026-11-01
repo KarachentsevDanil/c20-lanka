@@ -29,3 +29,11 @@ it("3. кілька пробілів поспіль усередині назв�
   ]);
   expect(result.get(2)).toBe(1);
 });
+
+it("4. «Front-end Developer» і «Frontend Developer» — не дублікати", () => {
+  const result = assignCanonical([
+    vacancy({ id: 1, title: "Front-end Developer" }),
+    vacancy({ id: 2, title: "Frontend Developer" }),
+  ]);
+  expect(result.size).toBe(0);
+});
