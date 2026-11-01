@@ -37,3 +37,12 @@ it("4. «Front-end Developer» і «Frontend Developer» — не дубліка
   ]);
   expect(result.size).toBe(0);
 });
+
+it("5. різні компанії або різні міста — не дублікати", () => {
+  const result = assignCanonical([
+    vacancy({ id: 1 }),
+    vacancy({ id: 2, companyId: 2 }),
+    vacancy({ id: 3, city: "Львів" }),
+  ]);
+  expect(result.size).toBe(0);
+});

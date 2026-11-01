@@ -13,7 +13,7 @@ export function normalizeTitle(title: string): string {
 export function assignCanonical(vacancies: Vacancy[]): Map<number, number> {
   const groups = new Map<string, Vacancy[]>();
   for (const v of vacancies) {
-    const key = normalizeTitle(v.title);
+    const key = `${v.companyId}|${normalizeTitle(v.title)}|${v.city}`;
     groups.set(key, [...(groups.get(key) ?? []), v]);
   }
   const canonical = new Map<number, number>();
