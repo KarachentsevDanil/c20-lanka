@@ -54,3 +54,11 @@ it("6. межа вікна: 14 днів — дублікат", () => {
   ]);
   expect(result.get(2)).toBe(1);
 });
+
+it("7. межа вікна: 15 днів — не дублікат", () => {
+  const result = assignCanonical([
+    vacancy({ id: 1, publishedAt: "2026-09-01" }),
+    vacancy({ id: 2, publishedAt: "2026-09-16" }),
+  ]);
+  expect(result.size).toBe(0);
+});

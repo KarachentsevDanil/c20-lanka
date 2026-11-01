@@ -1,3 +1,5 @@
+const WINDOW_MS = 14 * 24 * 60 * 60 * 1000;
+
 export interface Vacancy {
   id: number;
   companyId: number;
@@ -18,8 +20,12 @@ export function assignCanonical(vacancies: Vacancy[]): Map<number, number> {
   }
   const canonical = new Map<number, number>();
   for (const group of groups.values()) {
-    const head = group[0];
-    for (let i = 1; i < group.length; i++) canonical.set(group[i].id, head.id);
+    let head = group[0];
+    for (let i = 1; i < group.length; i++) {
+      const gap = group[i].publishedAt.getTime() - head.publishedAt.getTime();
+      if (gap > WINDOW_MS) head = group[i];
+      else canonical.set(group[i].id, head.id);
+    }
   }
   return canonical;
 }
