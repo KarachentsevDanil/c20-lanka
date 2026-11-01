@@ -20,6 +20,7 @@ export function assignCanonical(vacancies: Vacancy[]): Map<number, number> {
   }
   const canonical = new Map<number, number>();
   for (const group of groups.values()) {
+    group.sort((a, b) => a.publishedAt.getTime() - b.publishedAt.getTime());
     let head = group[0];
     for (let i = 1; i < group.length; i++) {
       const gap = group[i].publishedAt.getTime() - head.publishedAt.getTime();

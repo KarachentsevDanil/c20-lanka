@@ -62,3 +62,10 @@ it("7. межа вікна: 15 днів — не дублікат", () => {
   ]);
   expect(result.size).toBe(0);
 });
+
+it("8. канонічна — найраніша, незалежно від порядку на вході", () => {
+  const early = vacancy({ id: 1, publishedAt: "2026-09-01" });
+  const late = vacancy({ id: 2, publishedAt: "2026-09-05" });
+  expect(assignCanonical([early, late]).get(2)).toBe(1);
+  expect(assignCanonical([late, early]).get(2)).toBe(1);
+});
