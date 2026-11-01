@@ -16,3 +16,6 @@ jobs:
       - run: npm run db:migrate -- --database-url "$STAGING_COPY_URL"
         env:
           STAGING_COPY_URL: ${{ secrets.STAGING_COPY_URL }}
+      - run: npx tsx packages/db/scripts/compare-canonical.ts --database-url "$STAGING_COPY_URL"
+        env:
+          STAGING_COPY_URL: ${{ secrets.STAGING_COPY_URL }}
