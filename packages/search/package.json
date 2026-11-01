@@ -1,0 +1,13 @@
+{
+  "name": "@lanka/search",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@lanka/db": "*",
+    "drizzle-orm": "0.45.4"
+  }
+}

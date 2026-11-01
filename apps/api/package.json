@@ -1,0 +1,11 @@
+{
+  "name": "@lanka/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@lanka/db": "*",
+    "@lanka/search": "*",
+    "fastify": "5.12.7"
+  }
+}
