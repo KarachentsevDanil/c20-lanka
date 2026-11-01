@@ -1,4 +1,4 @@
-import { type AnyPgColumn, bigint, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import { type AnyPgColumn, bigint, index, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
 export const companies = pgTable("companies", {
   id: bigint("id", { mode: "number" }).primaryKey().generatedByDefaultAsIdentity(),
@@ -17,4 +17,6 @@ export const vacancies = pgTable("vacancies", {
   publishedAt: timestamp("published_at", { withTimezone: true }).notNull(),
   canonicalId: bigint("canonical_id", { mode: "number" })
     .references((): AnyPgColumn => vacancies.id),
-});
+}, (t) => [
+  index("vacancies_canonical_id_idx").on(t.canonicalId),
+]);

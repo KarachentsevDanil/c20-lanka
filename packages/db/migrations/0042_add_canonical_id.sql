@@ -1,4 +1,5 @@
 ALTER TABLE vacancies ADD COLUMN canonical_id bigint REFERENCES vacancies(id);
+CREATE INDEX vacancies_canonical_id_idx ON vacancies (canonical_id);
 
 -- нормалізація як у normalizeTitle; групи як у assignCanonical (Р1, Р3)
 WITH keyed AS (
