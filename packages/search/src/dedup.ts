@@ -1,0 +1,25 @@
+export interface Vacancy {
+  id: number;
+  companyId: number;
+  title: string;
+  city: string;
+  publishedAt: Date;
+}
+
+export function normalizeTitle(title: string): string {
+  return title.toLowerCase();
+}
+
+export function assignCanonical(vacancies: Vacancy[]): Map<number, number> {
+  const groups = new Map<string, Vacancy[]>();
+  for (const v of vacancies) {
+    const key = normalizeTitle(v.title);
+    groups.set(key, [...(groups.get(key) ?? []), v]);
+  }
+  const canonical = new Map<number, number>();
+  for (const group of groups.values()) {
+    const head = group[0];
+    for (let i = 1; i < group.length; i++) canonical.set(group[i].id, head.id);
+  }
+  return canonical;
+}
