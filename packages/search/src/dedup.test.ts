@@ -46,3 +46,11 @@ it("5. різні компанії або різні міста — не дуб�
   ]);
   expect(result.size).toBe(0);
 });
+
+it("6. межа вікна: 14 днів — дублікат", () => {
+  const result = assignCanonical([
+    vacancy({ id: 1, publishedAt: "2026-09-01" }),
+    vacancy({ id: 2, publishedAt: "2026-09-15" }),
+  ]);
+  expect(result.get(2)).toBe(1);
+});
