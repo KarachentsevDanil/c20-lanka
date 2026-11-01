@@ -3,8 +3,6 @@
 exports[`search > "frontend developer" у Києві 1`] = `
 [
   { "id": 5604, "company": "Зерно Tech", "title": "Frontend Developer", "city": "Київ", "publishedAt": "2026-09-02" },
-  { "id": 5521, "company": "Пікселька", "title": "Frontend  Developer", "city": "Київ", "publishedAt": "2026-08-27" },
-  { "id": 5402, "company": "Пікселька", "title": "Frontend developer ", "city": "Київ", "publishedAt": "2026-08-15" },
   { "id": 5310, "company": "Пікселька", "title": "Frontend Developer", "city": "Київ", "publishedAt": "2026-08-03" },
 ]
 `;

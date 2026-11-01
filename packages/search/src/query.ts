@@ -1,5 +1,5 @@
 import { companies, vacancies, type Db } from "@lanka/db";
-import { and, desc, eq, ilike } from "drizzle-orm";
+import { and, desc, eq, ilike, isNull } from "drizzle-orm";
 
 export interface SearchParams {
   q: string;
@@ -30,6 +30,7 @@ export async function searchVacancies(db: Db, { q, city }: SearchParams): Promis
     .where(
       and(
         eq(vacancies.status, "active"),
+        isNull(vacancies.canonicalId),
         eq(vacancies.city, city),
         ...words.map((word) => ilike(vacancies.title, `%${word}%`)),
       ),

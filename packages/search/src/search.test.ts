@@ -1,6 +1,8 @@
 import { companies, vacancies } from "@lanka/db";
 import { startTestDb, type TestDb } from "@lanka/db/test";
+import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { assignCanonical } from "./dedup";
 import { searchVacancies } from "./query";
 
 // Ті самі вакансії, що в packages/db/test/seed/search-demo.sql.
@@ -47,6 +49,9 @@ describe("search", () => {
     testDb = await startTestDb();
     await testDb.db.insert(companies).values(COMPANIES);
     await testDb.db.insert(vacancies).values(VACANCIES);
+    for (const [id, canonicalId] of assignCanonical(VACANCIES)) {
+      await testDb.db.update(vacancies).set({ canonicalId }).where(eq(vacancies.id, id));
+    }
   });
 
   afterAll(async () => {
