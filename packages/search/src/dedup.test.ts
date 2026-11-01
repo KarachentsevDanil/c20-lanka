@@ -13,3 +13,11 @@ it("1. регістр у назві не впливає на групуванн�
   ]);
   expect(result.get(2)).toBe(1);
 });
+
+it("2. пробіли на початку й у кінці назви не впливають", () => {
+  const result = assignCanonical([
+    vacancy({ id: 1, title: "Frontend Developer" }),
+    vacancy({ id: 2, title: "  Frontend Developer " }),
+  ]);
+  expect(result.get(2)).toBe(1);
+});

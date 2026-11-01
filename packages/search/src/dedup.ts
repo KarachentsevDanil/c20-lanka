@@ -7,7 +7,7 @@ export interface Vacancy {
 }
 
 export function normalizeTitle(title: string): string {
-  return title.toLowerCase();
+  return title.toLowerCase().trim();
 }
 
 export function assignCanonical(vacancies: Vacancy[]): Map<number, number> {
