@@ -77,3 +77,13 @@ it("9. однакова дата: канонічна — з меншим id, н�
   expect(assignCanonical([b, a]).get(7002)).toBe(7001);
   expect(assignCanonical([b, a]).has(7001)).toBe(false);
 });
+
+it("10. ланцюжок 12 + 12 днів: одна група, канонічна — найраніша", () => {
+  const result = assignCanonical([
+    vacancy({ id: 5310, publishedAt: "2026-08-03" }),
+    vacancy({ id: 5402, publishedAt: "2026-08-15" }),
+    vacancy({ id: 5521, publishedAt: "2026-08-27" }),
+  ]);
+  expect(result.get(5402)).toBe(5310);
+  expect(result.get(5521)).toBe(5310);
+});
