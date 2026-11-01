@@ -69,3 +69,11 @@ it("8. канонічна — найраніша, незалежно від по
   expect(assignCanonical([early, late]).get(2)).toBe(1);
   expect(assignCanonical([late, early]).get(2)).toBe(1);
 });
+
+it("9. однакова дата: канонічна — з меншим id, незалежно від порядку", () => {
+  const a = vacancy({ id: 7001, publishedAt: "2026-09-01" });
+  const b = vacancy({ id: 7002, publishedAt: "2026-09-01" });
+  expect(assignCanonical([a, b]).get(7002)).toBe(7001);
+  expect(assignCanonical([b, a]).get(7002)).toBe(7001);
+  expect(assignCanonical([b, a]).has(7001)).toBe(false);
+});
