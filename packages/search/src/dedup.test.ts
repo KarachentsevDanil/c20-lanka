@@ -21,3 +21,11 @@ it("2. пробіли на початку й у кінці назви не вп�
   ]);
   expect(result.get(2)).toBe(1);
 });
+
+it("3. кілька пробілів поспіль усередині назви — як один", () => {
+  const result = assignCanonical([
+    vacancy({ id: 1, title: "Frontend Developer" }),
+    vacancy({ id: 2, title: "Frontend   Developer" }),
+  ]);
+  expect(result.get(2)).toBe(1);
+});
