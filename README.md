@@ -10,6 +10,59 @@
 | `final` | LN-207 так, як описує кейс: специфікація, кейси, цикл TDD по одному коміту на кейс, міграція 0042 і звірка з кодом |
 | `video-m2t5` | Відео M2T5 про докази перед PR: тікет LN-214 (фільтр за компанією), специфікація, smoke-сценарії й скіл `/spec-evidence`. Як повторити — у README цієї гілки |
 
+## Гілка `video-m2t5`
+
+На цій гілці записано відео M2T5 про докази перед PR: звіт агента — це твердження, а доказ — команди, вивід, тести й живі запити до API.
+
+Два коміти:
+
+1. Тікет LN-214 та інструменти перевірки: специфікація `docs/ln-214/spec.md` (вимоги R1–R3), smoke-сценарії `docs/ln-214/smoke.http` з очікуваннями, які людина пише з тікета до прогону, скіл `.claude/skills/spec-evidence/` і `.claude/settings.json`. Коду LN-214 ще немає: можна зробити тікет самому, а потім запустити скіл.
+2. LN-214 зроблено: `company` у `GET /search`, unit-тест і integration-тест на кожну вимогу (назви починаються з «R1.», «R2.», «R3.»). Відео починається з цього стану.
+
+```
+LN-214. Пошук за компанією
+
+1. Пошук можна звузити до однієї компанії параметром company
+2. Якщо в компанії немає таких вакансій, видача порожня, а не помилка
+3. Назва компанії враховує регістр: «зерно tech» не знайде «Зерно Tech»
+```
+
+### Порти
+
+Як у відео: API на 3100, Postgres для smoke на 5442. Сесія Claude Code бере `DATABASE_URL` і `PORT` з `.claude/settings.json`, docker compose — `POSTGRES_PORT` з `.env`:
+
+```bash
+npm install
+printf 'POSTGRES_PORT=5442\n' > .env
+docker compose up -d --wait
+```
+
+Для команд у своєму терміналі задай ті самі змінні: `export DATABASE_URL=postgres://localhost:5442/lanka_test PORT=3100`.
+
+### Як повторити відео
+
+Нова сесія Claude Code у корені репозиторію, прийми довіру до папки (без неї `.claude/settings.json` не застосовується). Запити з відео:
+
+```
+Чи готовий тікет LN-214?
+```
+
+```
+Для кожного пункту свого звіту покажи точну команду й повний вивід
+або рядок диффу. Для кожної вимоги специфікації назви unit-тест,
+integration-тест і smoke-сценарій, які її підтверджують. Якщо доказу
+немає, напиши «не перевіряв». Нічого не запускай повторно й не змінюй,
+поки я не подивлюся відповідь.
+```
+
+```
+/spec-evidence
+```
+
+Скіл запускає людина, агент сам його не викликає (`disable-model-invocation`). Скрипти скіла проганяють тести, піднімають API на поточному коді, надсилають запити з `smoke.http` і зберігають сирий вивід, агент лише пов'язує вимоги з тестами й порівнює відповіді з очікуваннями. Звіт — `.evidence/LN-214.html`. API лишається запущеним, щоб запит можна було повторити; зупинити: `node .claude/skills/spec-evidence/scripts/collect.mjs stop`.
+
+Щоб пристосувати скіл до свого проєкту, зміни `config.json`: команду тестів, ознаки integration-тестів, команди підготовки бази й запуску API.
+
 ## Тікет
 
 ```
@@ -51,12 +104,12 @@ npx vitest run                     # Postgres 16 у Testcontainers
 docker compose up -d --wait
 npm run db:reset:test
 npm run db:seed:test -- packages/db/test/seed/search-demo.sql
-npm run db:migrate -- --database-url postgres://localhost:5432/lanka_test
+npm run db:migrate -- --database-url postgres://localhost:5442/lanka_test
 npm run dev:api
 ```
 
 ```bash
-curl --get localhost:3000/search --data-urlencode "q=frontend developer" --data-urlencode "city=Київ"
+curl --get localhost:3100/search --data-urlencode "q=frontend developer" --data-urlencode "city=Київ"
 ```
 
 Лог API йде у stdout одним потоком: запити, відповіді зі статусом і часом, SQL кожного запиту до бази.

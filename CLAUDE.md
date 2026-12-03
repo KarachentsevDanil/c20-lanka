@@ -12,8 +12,8 @@ npm run lint && npm run typecheck
 npx vitest run                     # усі пакети, потрібен Docker
 npm run db:reset:test              # lanka_test зі схемою main, без даних
 npm run db:seed:test -- <файл.sql> # тестові дані для lanka_test
-npm run db:migrate -- --database-url postgres://localhost:5432/lanka_test
-npm run dev:api                    # API на localhost:3000, база lanka_test
+npm run db:migrate -- --database-url postgres://localhost:5442/lanka_test
+npm run dev:api                    # API на localhost:3100, база lanka_test
 
 ## Snapshot-тести
 Оновлюй snapshot лише після перегляду диффу. У звіті назви рядки,

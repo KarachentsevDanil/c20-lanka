@@ -1,0 +1,15 @@
+# LN-214 smoke scenarios. Expectations are written from the ticket before the run.
+# @seed packages/db/test/seed/search-demo.sql
+@baseUrl = http://localhost:3100
+
+### S1. Kyiv, company=Зерно Tech
+# R1: only Зерно Tech vacancies: 5604
+GET {{baseUrl}}/search?q=frontend%20developer&city=Київ&company=Зерно%20Tech
+
+### S2. Kyiv, company=Хмарка
+# R2: 200 and an empty list: the only Хмарка vacancy, 5633, is closed
+GET {{baseUrl}}/search?q=frontend%20developer&city=Київ&company=Хмарка
+
+### S3. Kyiv, company=зерно tech
+# R3: 200 and an empty list: the name differs in case, so Зерно Tech does not match
+GET {{baseUrl}}/search?q=frontend%20developer&city=Київ&company=зерно%20tech
