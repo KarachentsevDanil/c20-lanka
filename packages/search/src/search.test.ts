@@ -84,4 +84,19 @@ describe("search", () => {
     const rows = await searchVacancies(testDb.db, { q: "водій", city: "Київ" });
     expect(rows).toEqual([]);
   });
+
+  it("R1. company: лише вакансії цієї компанії", async () => {
+    const rows = await searchVacancies(testDb.db, { q: "frontend developer", city: "Київ", company: "Зерно Tech" });
+    expect(rows.map((vacancy) => vacancy.id)).toEqual([5604]);
+  });
+
+  it("R2. компанія без активних вакансій дає порожню видачу", async () => {
+    const rows = await searchVacancies(testDb.db, { q: "frontend developer", city: "Київ", company: "Хмарка" });
+    expect(rows).toEqual([]);
+  });
+
+  it("R3. назва компанії з іншим регістром не збігається", async () => {
+    const rows = await searchVacancies(testDb.db, { q: "frontend developer", city: "Київ", company: "зерно tech" });
+    expect(rows).toEqual([]);
+  });
 });

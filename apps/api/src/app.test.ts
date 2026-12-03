@@ -31,6 +31,35 @@ describe("GET /search", () => {
     expect(response.statusCode).toBe(400);
     expect(search).not.toHaveBeenCalled();
   });
+
+  it("R1. передає company у пошук", async () => {
+    const search = vi.fn().mockResolvedValue(ROWS);
+    const response = await buildApp({ search }).inject({
+      url: "/search",
+      query: { q: "frontend developer", city: "Київ", company: "Пікселька" },
+    });
+    expect(response.statusCode).toBe(200);
+    expect(search).toHaveBeenCalledWith({ q: "frontend developer", city: "Київ", company: "Пікселька" });
+  });
+
+  it("R2. компанія без вакансій: 200 і порожня видача", async () => {
+    const search = vi.fn().mockResolvedValue([]);
+    const response = await buildApp({ search }).inject({
+      url: "/search",
+      query: { q: "frontend developer", city: "Київ", company: "Хмарка" },
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual([]);
+  });
+
+  it("R3. передає company у пошук без зміни регістру", async () => {
+    const search = vi.fn().mockResolvedValue([]);
+    await buildApp({ search }).inject({
+      url: "/search",
+      query: { q: "frontend developer", city: "Київ", company: "зерно tech" },
+    });
+    expect(search).toHaveBeenCalledWith({ q: "frontend developer", city: "Київ", company: "зерно tech" });
+  });
 });
 
 describe("GET /health", () => {

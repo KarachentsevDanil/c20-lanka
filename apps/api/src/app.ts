@@ -11,6 +11,7 @@ const searchQuery = {
   properties: {
     q: { type: "string", minLength: 1 },
     city: { type: "string", minLength: 1 },
+    company: { type: "string" },
   },
 };
 

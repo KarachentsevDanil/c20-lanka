@@ -4,6 +4,7 @@ import { and, desc, eq, ilike } from "drizzle-orm";
 export interface SearchParams {
   q: string;
   city: string;
+  company?: string;
 }
 
 export interface SearchRow {
@@ -15,7 +16,8 @@ export interface SearchRow {
 }
 
 // Запит ділимо на слова: кожне слово має бути в назві посади.
-export async function searchVacancies(db: Db, { q, city }: SearchParams): Promise<SearchRow[]> {
+// company — назва компанії з урахуванням регістру, як у полі company видачі; порожня — без фільтра.
+export async function searchVacancies(db: Db, { q, city, company }: SearchParams): Promise<SearchRow[]> {
   const words = q.trim().split(/\s+/).filter(Boolean);
   const rows = await db
     .select({
@@ -31,6 +33,7 @@ export async function searchVacancies(db: Db, { q, city }: SearchParams): Promis
       and(
         eq(vacancies.status, "active"),
         eq(vacancies.city, city),
+        company ? eq(companies.name, company) : undefined,
         ...words.map((word) => ilike(vacancies.title, `%${word}%`)),
       ),
     )
